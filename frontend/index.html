@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PM Internship Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- AOS Library -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Roboto", sans-serif;
+    }
+
+    body {
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    nav {
+      width: 100%;
+      background: linear-gradient(90deg, #0d47a1, #1976d2);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav .logo {
+      font-weight: bold;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    nav .logo img {
+      height: 24px;
+      margin-right: 8px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    nav ul li a:hover {
+      text-decoration: underline #ff5722;
+    }
+
+    nav .btn {
+      background: #ff5722;
+      padding: 8px 18px;
+      border-radius: 5px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    nav .btn:hover {
+      background: #e64a19;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 60px 20px;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("https://cdn.firstbihar.com/FileServer/news/cover/Feb2025/CoverImage3167d1fdb0644351940d154c1b300a571853.jpg?width=746&quality=40") center/cover no-repeat;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 700px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .cta-btn {
+      background: #ff5722;
+      padding: 14px 30px;
+      border-radius: 8px;
+      font-size: 20px;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .cta-btn:hover {
+      background: #e64a19;
+      transform: scale(1.05);
+    }
+
+    /* Sections */
+    section {
+      padding: 70px 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* About */
+    #about {
+      background: #f7f7f7;
+    }
+
+    #about h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 36px;
+      color: #0d47a1;
+    }
+
+    #about p {
+      text-align: center;
+      line-height: 1.8;
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .about-boxes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .about-box {
+      flex: 1 1 250px;
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .about-box:hover {
+      transform: translateY(-6px);
+    }
+
+    .about-box h4 {
+      margin-bottom: 10px;
+      color: #0d47a1;
+    }
+
+    /* Eligibility & Benefits Section (Landing Page only) */
+    #eligibility-benefits {
+      background: #f7f7f7;
+      padding: 70px 20px;
+    }
+
+    .two-grids {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .grid-box {
+      flex: 1 1 480px;
+      background: white;
+      border-radius: 12px;
+      padding: 30px 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .grid-box h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #0d47a1;
+      font-size: 28px;
+    }
+
+    .grid-inner {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .inner-card {
+      background: #e3f2fd;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .inner-card:hover {
+      transform: translateY(-5px);
+      background: #bbdefb;
+    }
+
+    .inner-card h4 {
+      margin-bottom: 10px;
+      color: #0d47a1;
+    }
+
+    .inner-card p {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #333;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Gallery Section */
+    #gallery {
+      background: #ffffff;
+    }
+
+    #gallery h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #0d47a1;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      border-radius: 12px;
+      transition: transform 0.3s;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Partnership Section */
+    #partnership {
+      background: #f7f7f7;
+      text-align: center;
+    }
+
+    #partnership h2 {
+      margin-bottom: 30px;
+      color: #0d47a1;
+    }
+
+    #partnership img {
+      max-width: 100%;
+      border-radius: 12px;
+      transition: transform 0.3s;
+    }
+
+    #partnership img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Internships */
+    #internships {
+      background: linear-gradient(90deg, #1e88e5, #43a047);
+      color: white;
+    }
+
+    #internships h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 36px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 25px;
+      border-radius: 12px;
+      backdrop-filter: blur(5px);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-5px);
+    }
+
+    .card h4 {
+      margin-bottom: 10px;
+      color: #ffd700;
+    }
+
+    /* Contact */
+    #contact {
+      background: #f7f7f7;
+      text-align: center;
+    }
+
+    #contact h2 {
+      font-size: 34px;
+      margin-bottom: 20px;
+      color: #0d47a1;
+    }
+
+    #contact p {
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    #contact span {
+      display: block;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(90deg, #0d47a1, #1976d2);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    footer a {
+      color: #ff5722;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+    }
+
+    .navitems {
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg" alt="India Flag" />
+      भारत सरकार / Govt. of India
+    </div>
+    <ul class="navitems">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#internships">Internships</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <div class=" navitems d-flex" id="auth-buttons">
+        <button class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#authModal"
+          data-mode="login">Login</button>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#authModal"
+          data-mode="register">Register</button>
+      </div>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero" data-aos="fade-up">
+    <h1>Find Your Dream Internship!</h1>
+    <p>
+      Explore opportunities that match your skills, interests, and career
+      path. Join the PM Internship Portal to kickstart your professional
+      journey with hands-on learning in top organizations.
+    </p>
+    <a href="./internships.html" class="cta-btn" id="getStartedBtn">Get Started</a>
+  </section>
+
+  <!-- About -->
+  <section id="about" data-aos="fade-up">
+    <div class="container">
+      <h2>About PM Internship Portal</h2>
+      <p>
+        The PM Internship Portal is a government-backed platform aimed at
+        connecting talented youth with meaningful work experiences. Our
+        mission is to bridge the gap between education and industry by
+        providing students and graduates with high-quality opportunities.
+      </p>
+      <div class="about-boxes">
+        <div class="about-box" data-aos="fade-right" data-aos-delay="100">
+          <h4>Vision</h4>
+          <p>
+            Empowering young citizens by offering valuable internships in
+            leading organizations nationwide.
+          </p>
+        </div>
+        <div class="about-box" data-aos="fade-up" data-aos-delay="200">
+          <h4>Opportunities</h4>
+          <p>
+            Choose from multiple sectors: IT, Finance, Marketing, Rural
+            Development, Research, and more.
+          </p>
+        </div>
+        <div class="about-box" data-aos="fade-left" data-aos-delay="300">
+          <h4>Benefits</h4>
+          <p>
+            Gain real-world skills, build your network, and earn a
+            government-backed experience certificate.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Eligibility & Benefits (Landing Page only) -->
+  <section id="eligibility-benefits" data-aos="fade-up">
+    <div class="container">
+      <div class="two-grids">
+        <!-- Are You Eligible -->
+        <div class="grid-box">
+          <h2>Are You Eligible?</h2>
+          <div class="grid-inner">
+            <div class="inner-card">
+              <h4>Age</h4>
+              <p>21-24 Years</p>
+            </div>
+            <div class="inner-card">
+              <h4>Job Status</h4>
+              <p>Not Employed Full Time</p>
+            </div>
+            <div class="inner-card">
+              <h4>Education</h4>
+              <p>Not Enrolled Full Time</p>
+            </div>
+            <div class="inner-card">
+              <h4>Family (Self/Spouse/Parents)</h4>
+              <p>
+                No one is earning more than ₹8 Lakhs PA<br />No member has a
+                Govt. Job
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core Benefits -->
+        <div class="grid-box">
+          <h2>Core Benefits for PM Internship Scheme</h2>
+          <div class="grid-inner">
+            <div class="inner-card">
+              <h4>Real-life Experience</h4>
+              <p>12 months experience in India's top companies</p>
+            </div>
+            <div class="inner-card">
+              <h4>Monthly Assistance</h4>
+              <p>₹4500 by Government of India + ₹500 by Industry</p>
+            </div>
+            <div class="inner-card">
+              <h4>One-time Grant</h4>
+              <p>₹6000 for incidentals</p>
+            </div>
+            <div class="inner-card">
+              <h4>Sector Choice</h4>
+              <p>Select from various sectors & top companies</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internships -->
+  <section id="internships" data-aos="fade-up">
+    <div class="container">
+      <h2>Featured Internships</h2>
+      <div class="grid">
+        <div class="card" data-aos="fade-up" data-aos-delay="50">
+          <h4>Software Development</h4>
+          <p>Work on live coding projects & APIs with expert mentorship.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="100">
+          <h4>Digital Marketing</h4>
+          <p>Learn SEO, social media, and campaign strategy.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="150">
+          <h4>Graphic Design</h4>
+          <p>Create stunning visuals for government campaigns.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="200">
+          <h4>Data Analytics</h4>
+          <p>Analyze trends and build dashboards for insights.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="250">
+          <h4>Web Development</h4>
+          <p>Assist in building government and NGO websites.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="300">
+          <h4>Finance Assistant</h4>
+          <p>Support budgeting and financial reports.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="350">
+          <h4>Research Intern</h4>
+          <p>Help with surveys and policy research for programs.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="400">
+          <h4>Community Outreach</h4>
+          <p>Work with rural programs & NGOs to create impact.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="450">
+          <h4>Content Writing</h4>
+          <p>Craft engaging articles and newsletters.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="500">
+          <h4>Cybersecurity</h4>
+          <p>Learn ethical hacking & secure web platforms.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="550">
+          <h4>Event Management</h4>
+          <p>Coordinate events and internship drives.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="600">
+          <h4>Public Relations</h4>
+          <p>Assist in communications & media handling.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="650">
+          <h4>Photography</h4>
+          <p>Capture key events and official campaigns.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="700">
+          <h4>App Development</h4>
+          <p>Design mobile solutions for govt projects.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="750">
+          <h4>UX/UI Design</h4>
+          <p>Create user-friendly layouts for portals.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="200">
+          <h4>Data Analytics</h4>
+          <p>Analyze trends and build dashboards for insights.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" data-aos="fade-up">
+    <div class="container">
+      <h2>Gallery</h2>
+      <div class="gallery-grid">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZRqOXgHOVKz1qVcHkxyU1NvKsasSDw1Cn7A&s"
+          alt="Gallery Image 1" />
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-xSP7xx_dKFLFh7w7m_u8Rs4HhaykrjUmdQ&s"
+          alt="Gallery Image 2" />
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtYYi3PiiC7FTvON6eN8BKScfJLOFE2GmuPg&s"
+          alt="Gallery Image 3" />
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDyCUcF6E3XhDSj7pyCNCcdb1vKfMYHfqY30_MxQMPIhdSaE5WehG3nH3acnCH6WgdIbk&s"
+          alt="Gallery Image 4" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Partnership -->
+  <section id="partnership" data-aos="fade-up">
+    <div class="container">
+      <h2>Our Partners</h2>
+      <img src="https://frames.ficci.in/assets/images/partners.jpg" alt="Partnership" />
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" data-aos="fade-up">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <p>
+        Have questions or need support? Reach out to our helpline or email us,
+        and our team will be happy to assist you with internship queries,
+        application guidance, or portal navigation.
+      </p>
+      <span>📧 Email: pminternship@mca.gov.in</span>
+      <span>☎️ Helpline: 1800 11 6090</span>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container" style="
+          max-width: 1100px;
+          margin: auto;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          padding: 40px 20px;
+          color: white;
+        ">
+      <!-- About -->
+      <div class="footer-section" style="flex: 1 1 220px; margin-bottom: 20px">
+        <h4 style="color: #ffd700">PM Internship Portal</h4>
+        <p>
+          Connecting students with top internships across India. Get
+          real-world experience, build skills, and earn certificates from the
+          Govt. of India.
+        </p>
+        <img src="https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg" alt="India Flag"
+          style="width: 40px; margin-top: 10px" />
+      </div>
+
+      <!-- Social Media -->
+      <div class="footer-section" style="flex: 1 1 220px; margin-bottom: 20px">
+        <h4 style="color: #ffd700">Follow Us</h4>
+        <div style="display: flex; gap: 10px; margin-top: 10px">
+          <a href="#"><img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Instagram_logo_2022.svg/1200px-Instagram_logo_2022.svg.png"
+              alt="Instagram" style="width: 32px" /></a>
+          <a href="#"><img
+              src="https://static.vecteezy.com/system/resources/previews/042/127/158/non_2x/round-blue-facebook-logo-with-white-thick-border-and-long-shadow-on-a-transparent-background-free-png.png"
+              alt="Facebook" style="width: 32px" /></a>
+          <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" alt="LinkedIn"
+              style="width: 32px" /></a>
+          <a href="#"><img src="https://i.pinimg.com/474x/7d/44/d5/7d44d55ead7dda48bd95632d92fb259d.jpg" alt="Twitter"
+              style="width: 32px" /></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-section" style="flex: 1 1 220px; margin-bottom: 20px">
+        <h4 style="color: #ffd700">Quick Links</h4>
+        <ul style="list-style: none; padding: 0; margin-top: 10px">
+          <li>
+            <a href="#about" style="color: white; text-decoration: none">About</a>
+          </li>
+          <li>
+            <a href="#internships" style="color: white; text-decoration: none">Internships</a>
+          </li>
+          <li>
+            <a href="#contact" style="color: white; text-decoration: none">Contact</a>
+          </li>
+          <li>
+            <a href="#" style="color: white; text-decoration: none">Privacy Policy</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- App Download -->
+      <div class="footer-section" style="flex: 1 1 220px; margin-bottom: 20px">
+        <h4 style="color: #ffd700">Get the App</h4>
+        <p>Download the mobile app for instant updates and notifications.</p>
+        <div style="display: flex; gap: 10px; margin-top: 10px">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/512px-Google_Play_Store_badge_EN.svg.png"
+            alt="Play Store" style="width: 120px" />
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9bqLM7hGoy78AGJDriIk406YuAZ-tra5psA&s"
+            alt="App Store" style="width: 120px" />
+        </div>
+      </div>
+    </div>
+
+    <div style="
+          text-align: center;
+          padding: 15px 0;
+          background: #0b3d91;
+          color: #ffd700;
+        ">
+      <p>© 2025 PM Internship Portal | All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="authForm">
+          <div class="modal-header">
+            <h5 class="modal-title" id="authModalLabel">Login</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div id="nameField" class="mb-3 d-none">
+              <label class="form-label">Name</label>
+              <input type="text" id="authName" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" id="authEmail" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" id="authPassword" class="form-control" required>
+            </div>
+            <div class="alert d-none" id="authAlert"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary" id="authSubmit">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- AOS Script -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const API_BASE = "http://localhost:4000/api/auth";
+    let mode = "login"; // or "register"
+
+    const authModal = document.getElementById("authModal");
+    const authForm = document.getElementById("authForm");
+    const authModalLabel = document.getElementById("authModalLabel");
+    const nameField = document.getElementById("nameField");
+    const authSubmit = document.getElementById("authSubmit");
+    const authAlert = document.getElementById("authAlert");
+    const authButtons = document.getElementById("auth-buttons");
+
+    authModal.addEventListener("show.bs.modal", (event) => {
+      const button = event.relatedTarget;
+      mode = button.getAttribute("data-mode");
+      if (mode === "register") {
+        authModalLabel.textContent = "Register";
+        nameField.classList.remove("d-none");
+        authSubmit.textContent = "Register";
+      } else {
+        authModalLabel.textContent = "Login";
+        nameField.classList.add("d-none");
+        authSubmit.textContent = "Login";
+      }
+      authAlert.classList.add("d-none");
+    });
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authAlert.classList.add("d-none");
+
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value.trim();
+      const name = document.getElementById("authName").value.trim();
+
+      let url = mode === "login" ? `${API_BASE}/login` : `${API_BASE}/register`;
+      let body = { email, password };
+      if (mode === "register") body.name = name;
+
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.message || "Error");
+        }
+
+        // success
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+        bootstrap.Modal.getInstance(authModal).hide();
+        renderUser();
+      } catch (err) {
+        authAlert.textContent = err.message;
+        authAlert.className = "alert alert-danger";
+        authAlert.classList.remove("d-none");
+      }
+    });
+
+    function renderUser() {
+      const token = localStorage.getItem("token");
+      const user = JSON.parse(localStorage.getItem("user") || "null");
+
+      if (token && user) {
+        authButtons.innerHTML = `
+      <span class="me-3">Welcome, <strong>${user.name}</strong></span>
+      <button class="btn btn-outline-danger" id="logoutBtn">Logout</button>
+    `;
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          location.reload();
+        });
+      }
+    }
+
+    // Render on load
+    renderUser();
+  </script>
+  <script>
+    const getStartedBtn = document.getElementById("getStartedBtn");
+
+    getStartedBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      const token = localStorage.getItem("token");
+
+      if (token) {
+        // User logged in → go to internships
+        window.location.href = "./internships.html";
+      } else {
+        // Not logged in → show login modal
+        const modal = new bootstrap.Modal(document.getElementById("authModal"));
+        modal.show();
+      }
+    });
+  </script>
+</body>
+
+</html>

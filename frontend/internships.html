@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Internships – InternMe</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+  <style>
+    body {
+      background: #f8f9fa;
+    }
+
+    .sidebar {
+      background: #fff;
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .internship-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: 0.2s ease-in-out;
+    }
+
+    .internship-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Floating Chat Button */
+    .chat-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: #0d6efd;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      cursor: pointer;
+      z-index: 1050;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Chat Widget */
+    .chat-widget {
+      position: fixed;
+      bottom: 85px;
+      right: 20px;
+      width: 320px;
+      height: 420px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      display: none;
+      flex-direction: column;
+      z-index: 1050;
+    }
+
+    .chat-header {
+      background: #0d6efd;
+      color: #fff;
+      padding: 10px;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-body {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      background: #f9f9f9;
+      font-size: 0.9rem;
+    }
+
+    .chat-footer {
+      display: flex;
+      gap: 5px;
+      padding: 10px;
+      border-top: 1px solid #ddd;
+    }
+
+    .chat-footer textarea {
+      flex: 1;
+      resize: none;
+      height: 40px;
+      padding: 5px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+    }
+
+    .user-msg {
+      text-align: right;
+      margin: 5px 0;
+      color: #0d47a1;
+    }
+
+    .ai-msg {
+      text-align: left;
+      margin: 5px 0;
+      color: #333;
+    }
+
+    .ai-msg a {
+      color: #0d47a1;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .ai-msg a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+    <div class="container">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="internships.html" class="nav-link active">Internships</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Layout -->
+  <div class="container-fluid py-4">
+    <div class="row g-4">
+      <!-- Left Sidebar Filters -->
+      <div class="col-lg-3">
+        <div class="sidebar">
+          <h5 class="mb-3"><i class="bi bi-funnel"></i> Filters</h5>
+
+          <div class="mb-3">
+            <label class="form-label">Location</label>
+            <select class="form-select">
+              <option>All</option>
+              <option>Bangalore</option>
+              <option>Mumbai</option>
+              <option>Hyderabad</option>
+              <option>Remote</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Sector</label>
+            <select class="form-select">
+              <option>All</option>
+              <option>IT</option>
+              <option>Finance</option>
+              <option>Marketing</option>
+              <option>Design</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Stipend</label>
+            <input type="range" class="form-range" min="0" max="50000" step="1000" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Duration</label>
+            <select class="form-select">
+              <option>All</option>
+              <option>1-3 Months</option>
+              <option>3-6 Months</option>
+              <option>6+ Months</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary w-100 mt-2">Apply Filters</button>
+        </div>
+      </div>
+
+      <!-- Middle Internship Listings -->
+      <div class="col-lg-9">
+        <div id="internship-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Chat Button -->
+  <div id="chatToggle" class="chat-toggle">
+    <i class="bi bi-robot"></i>
+  </div>
+
+  <!-- Floating Chat Box -->
+  <div id="chatWidget" class="chat-widget">
+    <div class="chat-header">
+      <span><i class="bi bi-robot"></i> Internship Assistant</span>
+      <button id="closeChat" class="btn-close btn-sm"></button>
+    </div>
+    <div id="chatBox" class="chat-body"></div>
+    <div class="chat-footer">
+      <textarea id="aiInput" placeholder="Ask me anything..."></textarea>
+      <button id="sendBtn" class="btn btn-primary btn-sm">Send</button>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const chatToggle = document.getElementById("chatToggle");
+    const chatWidget = document.getElementById("chatWidget");
+    const closeChat = document.getElementById("closeChat");
+    const sendBtn = document.getElementById("sendBtn");
+    const aiInput = document.getElementById("aiInput");
+    const chatBox = document.getElementById("chatBox");
+
+    chatToggle.onclick = () => {
+      chatWidget.style.display = "flex";
+      chatToggle.style.display = "none";
+    };
+
+    closeChat.onclick = () => {
+      chatWidget.style.display = "none";
+      chatToggle.style.display = "flex";
+    };
+
+    sendBtn.addEventListener("click", async () => {
+      const message = aiInput.value.trim();
+      if (!message) return;
+
+      chatBox.innerHTML += `<div class="user-msg"><strong>You:</strong> ${message}</div>`;
+      aiInput.value = "";
+
+      try {
+        const res = await fetch("http://localhost:4000/api/ai/filter-internships", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message })
+        });
+        const data = await res.json();
+
+        chatBox.innerHTML += `<div class="ai-msg"><strong>AI:</strong> ${data}</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      } catch (err) {
+        chatBox.innerHTML += `<div class="ai-msg text-danger"><strong>AI:</strong> Error contacting assistant.</div>`;
+      }
+    });
+
+    const internshipList = document.getElementById("internship-list");
+    async function loadInternships() {
+      try {
+        const res = await fetch("http://localhost:4000/api/internships");
+        const data = await res.json();
+
+        internshipList.innerHTML = "";
+        data.internships.forEach(intern => {
+          const startDate = new Date(intern.start_date).toLocaleDateString();
+          const endDate = new Date(intern.end_date).toLocaleDateString();
+
+          internshipList.innerHTML += `
+            <div class="internship-card">
+              <h5>${intern.title}</h5>
+              <p>
+                <i class="bi bi-building"></i> ${intern.company} |
+                <i class="bi bi-calendar-event"></i> ${startDate} - ${endDate} |
+                <i class="bi bi-star"></i> Skills: ${intern.skills}
+              </p>
+              <p>${intern.description}</p>
+              <a href="/apply/${intern.id}" class="btn btn-sm btn-success">Apply Now</a>
+            </div>
+          `;
+        });
+      } catch (err) {
+        internshipList.innerHTML = `<div class="text-danger">Failed to load internships.</div>`;
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", loadInternships);
+  </script>
+</body>
+
+</html>
